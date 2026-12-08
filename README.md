@@ -2,7 +2,27 @@
 
 Print server mandiri untuk Linux yang meneruskan RAW TCP port 9100 ke printer
 Bluetooth Classic SPP/RFCOMM. Dibuat sebagai pengganti ESP32 untuk beban job
-besar dan beberapa kasir sekaligus.
+besar dan beberapa kasir sekaligus, khususnya untuk kebutuhan aplikasi kasir
+[MAXsi POS](https://github.com/maxsipos/).
+
+## Quick Start
+
+```bash
+git clone https://github.com/herijaya/tcp-ip-printer-server.git
+cd tcp-ip-printer-server
+cargo build --release
+sudo scripts/install.sh
+```
+
+Setelah instalasi:
+
+1. Buka `http://IP-PC:8080/`.
+2. Cari dan hubungkan printer dari dashboard.
+3. Atur aplikasi kasir menggunakan IP PC, port `9100`, dan protokol RAW TCP.
+
+## Tampilan dashboard
+
+![Dashboard TCP/IP Printer Server](docs/dashboard.png)
 
 ## Cara kerja
 
@@ -197,3 +217,23 @@ sudo scripts/install.sh
 
 Uninstall bersih menghapus konfigurasi, password, dan seluruh spool. Pastikan
 tidak ada job penting sebelum menjalankannya.
+
+## Status pengujian
+
+- Unit test konfigurasi Rust: lulus.
+- Build dan pengembangan: Linux x86_64 dengan systemd serta BlueZ.
+- Printer pengembangan: thermal Bluetooth Classic SPP `RPP02N`.
+- Transport yang dicakup kode: Bluetooth RFCOMM, queue CUPS, dan printer RAW
+  TCP/IP.
+
+Model printer lain dapat bekerja jika menggunakan protokol yang sama, tetapi
+tetap perlu diuji pada perangkat masing-masing.
+
+## Proyek terkait
+
+- [ESP32 Print Server](https://github.com/herijaya/esp32-print-server) — pilihan
+  tanpa PC untuk printer thermal Bluetooth Classic.
+- [ESC/P2 Printer Emulator](https://github.com/herijaya/printer-emulator-esc-p2)
+  — preview hasil cetak ESC/P2 tanpa printer fisik.
+- [MAXsi POS](https://github.com/maxsipos/) — ekosistem aplikasi kasir yang
+  menjadi kebutuhan awal proyek ini.
