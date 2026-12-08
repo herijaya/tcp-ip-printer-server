@@ -1,4 +1,4 @@
-# MAXsi Printer Server
+# TCP/IP Printer Server
 
 Print server mandiri untuk Linux yang meneruskan RAW TCP port 9100 ke printer
 Bluetooth Classic SPP/RFCOMM. Dibuat sebagai pengganti ESP32 untuk beban job
@@ -11,7 +11,7 @@ Android / Windows / Linux
           │
           │ RAW TCP :9100
           ▼
- MAXsi Printer Server (Rust)
+ TCP/IP Printer Server (Rust)
           │
           ├── spool job ke disk
           ├── antrean FIFO
