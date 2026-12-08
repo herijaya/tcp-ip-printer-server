@@ -9,4 +9,3 @@ write_timeout_seconds = 15
 max_job_bytes = 16777216
 max_pending_jobs = 100
 printer_mode = "dedicated"
-

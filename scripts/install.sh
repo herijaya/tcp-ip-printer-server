@@ -32,4 +32,3 @@ install -Dm644 "$ROOT_DIR/systemd/maxsi-bluetooth-print-server.service" \
 systemctl daemon-reload
 systemctl enable --now maxsi-bluetooth-print-server.service
 echo "Terpasang. Dashboard: http://IP-PC:8080/  RAW TCP: IP-PC:9100"
-

@@ -17,4 +17,3 @@ scan off
 info $MAC
 quit
 EOF
-

@@ -197,4 +197,3 @@ sudo scripts/install.sh
 
 Uninstall bersih menghapus konfigurasi, password, dan seluruh spool. Pastikan
 tidak ada job penting sebelum menjalankannya.
-
