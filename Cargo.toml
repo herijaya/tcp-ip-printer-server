@@ -1,0 +1,27 @@
+[package]
+name = "maxsi-bluetooth-print-server"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Portable RAW TCP to Bluetooth RFCOMM print server for Linux"
+
+[dependencies]
+anyhow = "1"
+argon2 = "0.5"
+axum = "0.8"
+bluer = { version = "0.17.4", features = ["bluetoothd", "rfcomm"] }
+clap = { version = "4", features = ["derive"] }
+futures = "0.3"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+toml = "0.9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+

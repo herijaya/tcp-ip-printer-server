@@ -1,0 +1,21 @@
+tcp_listen = "127.0.0.1:29101"
+web_listen = "127.0.0.1:28081"
+spool_dir = "/tmp/maxsi-network-printer-test/spool"
+printer_mac = ""
+printer_name = "Printer LAN Test"
+rfcomm_channel = 1
+reconnect_seconds = 1
+write_timeout_seconds = 2
+max_job_bytes = 1048576
+max_pending_jobs = 10
+printer_mode = "dedicated"
+password_hash = ""
+
+[[printers]]
+name = "Printer LAN Test"
+mac = ""
+tcp_listen = "127.0.0.1:29101"
+rfcomm_channel = 1
+transport = "network"
+cups_queue = ""
+tcp_target = "127.0.0.1:29201"

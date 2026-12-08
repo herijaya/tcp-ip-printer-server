@@ -1,0 +1,26 @@
+[Unit]
+Description=MAXsi Bluetooth RAW TCP Print Server
+After=bluetooth.service network-online.target
+Wants=network-online.target
+Requires=bluetooth.service
+
+[Service]
+Type=simple
+User=maxsi-print
+Group=maxsi-print
+ExecStart=/usr/local/bin/maxsi-bluetooth-print-server --config /etc/maxsi-bluetooth-print-server/config.toml
+Restart=always
+RestartSec=5
+Environment=RUST_LOG=info
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/maxsi-bluetooth-print-server /etc/maxsi-bluetooth-print-server
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_BLUETOOTH
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target
+

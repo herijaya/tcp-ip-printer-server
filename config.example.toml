@@ -1,0 +1,12 @@
+tcp_listen = "0.0.0.0:9100"
+web_listen = "0.0.0.0:8080"
+spool_dir = "/var/lib/maxsi-bluetooth-print-server/spool"
+printer_mac = ""
+printer_name = "Belum dipilih"
+rfcomm_channel = 1
+reconnect_seconds = 40
+write_timeout_seconds = 15
+max_job_bytes = 16777216
+max_pending_jobs = 100
+printer_mode = "dedicated"
+
